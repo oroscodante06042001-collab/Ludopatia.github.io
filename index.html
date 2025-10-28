@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>¿Qué tan ludópata eres según tus hábitos?</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    padding: 30px;
+    color: #333;
+  }
+
+  h1 {
+    text-align: center;
+    color: #222;
+    margin-bottom: 20px;
+  }
+
+  .contenedor {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+
+  .pregunta {
+    margin-bottom: 15px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  input[type="number"] {
+    width: 60px;
+    text-align: center;
+  }
+
+  button {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 6px;
+    margin-right: 10px;
+  }
+
+  button:hover {
+    background: #45a049;
+  }
+
+  #resultado {
+    margin-top: 25px;
+    font-weight: bold;
+    font-size: 1.2em;
+    text-align: center;
+  }
+
+  #resultado img {
+    margin-top: 15px;
+    width: 200px;
+    border-radius: 8px;
+  }
+
+  .botones-finales {
+    text-align: center;
+    margin-top: 25px;
+  }
+</style>
+</head>
+<body>
+
+<h1>¿Qué tan ludópata eres según tus hábitos?</h1>
+
+<div class="contenedor">
+  <form id="test">
+    <div class="pregunta"><label>1. ¿Qué tanto usas aplicaciones de apuestas deportivas? (1 a 10)</label><input type="number" min="1" max="10" required></div>
+    <div class="pregunta"><label>2. ¿Qué tanto piensas en juegos de azar durante el día? (1 a 10)</label><input type="number" min="1" max="10" required></div>
+    <div class="pregunta"><label>3. ¿Qué tan seguido apuestas dinero real? (1 a 10)</label><input type="number" min="1" max="10" required></div>
+    <div class="pregunta"><label>4. ¿Qué tan difícil te resulta dejar de apostar cuando pierdes? (1 a 10)</label><input type="number" min="1" max="10" required></div>
+    <div class="pregunta"><label>5. ¿Qué tanto tiempo dedicas a pensar en tus próximas apuestas? (1 a 10)</label><input type="number" min="1" max="10" required></div>
+    <div class="pregunta"><label>6. ¿Qué tan seguido revisas tus resultados o apuestas pasadas? (1 a 10)</label><input type="number" min="1" max="10" required></div>
+    <div class="pregunta"><label>7. ¿Qué tanto te afecta perder dinero apostando? (1 a 10)</label><input type="number" min="1" max="10" required></div>
+    <div class="pregunta"><label>8. ¿Qué tanto ocultas tus hábitos de apuestas a otras personas? (1 a 10)</label><input type="number" min="1" max="10" required></div>
+    <div class="pregunta"><label>9. ¿Qué tan frecuente apuestas con dinero que deberías usar para otras cosas? (1 a 10)</label><input type="number" min="1" max="10" required></div>
+    <div class="pregunta"><label>10. ¿Qué tanto disfrutas del riesgo de perder o ganar dinero? (1 a 10)</label><input type="number" min="1" max="10" required></div>
+    <div class="pregunta"><label>11. ¿Qué tan impulsivo eres al decidir apostar? (1 a 10)</label><input type="number" min="1" max="10" required></div>
+    <div class="pregunta"><label>12. ¿Qué tan seguido crees que podrás recuperar lo perdido apostando más? (1 a 10)</label><input type="number" min="1" max="10" required></div>
+    <div class="pregunta"><label>13. ¿Qué tanto te alejas de tus actividades cotidianas por apostar? (1 a 10)</label><input type="number" min="1" max="10" required></div>
+    <div class="pregunta"><label>14. ¿Qué tanto te enojas o frustras cuando no puedes apostar? (1 a 10)</label><input type="number" min="1" max="10" required></div>
+    <div class="pregunta"><label>15. ¿Qué tan consciente eres de que las apuestas pueden ser un problema? (1 a 10)</label><input type="number" min="1" max="10" required></div>
+
+    <button type="button" onclick="calcular()">Ver resultado</button>
+  </form>
+
+  <div id="resultado"></div>
+
+  <div class="botones-finales" style="display:none;" id="acciones">
+    <button onclick="reiniciar()">Volver a hacer el formulario</button>
+    <button onclick="irOtraPagina()">Ir a otra página web</button>
+  </div>
+</div>
+
+<script>
+function calcular() {
+  const inputs = document.querySelectorAll('input[type="number"]');
+  let suma = 0;
+  inputs.forEach(i => suma += parseInt(i.value || 0));
+  const promedio = suma / inputs.length;
+
+  let mensaje = "";
+  let imagen = "";
+
+  if (promedio <= 3) {
+    mensaje = "No eres ludópata. Tranquilo, mantén tus hábitos saludables.";
+    imagen = "https://www.bing.com/th/id/OGC.62aef7949918f20f0b029777ffc08406?o=7&pid=1.7&rm=3&rurl=https%3a%2f%2fmedia0.giphy.com%2fmedia%2fxThtar0e9kO3WkwQ1O%2f200.gif&ehk=d4Blww%2bMS%2bkEBra%2bMhlQHzeFTz5nsQ%2bf5G4yk1vE0pY%3d"; // 🔹 agrega esta imagen en tu carpeta
+  } 
+  else if (promedio <= 6) {
+    mensaje = "Cuidado. No eres ludópata, pero evita ir más allá.";
+    imagen = "https://www.bing.com/th/id/OGC.75ebd2d9ddbbbe408a5da488321e4593?o=7&pid=1.7&rm=3&rurl=https%3a%2f%2fmedia2.giphy.com%2fmedia%2f24MC33ucLFFqaqSzAB%2f200.gif&ehk=4AUPAPM1zejmDstGRlcjhMdT1M1ZBRatZfkvMdkZgXw%3d";
+  } 
+  else if (promedio <= 8) {
+    mensaje = "Eres ludópata. Ya es hora de poner límites.";
+    imagen = "https://www.bing.com/th/id/OGC.e3cf193d81ef489c8c93002ddd2b68ad?o=7&pid=1.7&rm=3&rurl=https%3a%2f%2fmedia.giphy.com%2fmedia%2f3orifaEWA1meCjCnwA%2fgiphy.gif&ehk=eSn5pcSuHRmPjIVJ4r2ZhTfiIp234FhEqf%2fQKUZxwAk%3d";
+  } 
+  else {
+    mensaje = "Eres un ludópata extremo. Cierra todo y busca ayuda profesional.";
+    imagen = "https://www.bing.com/th/id/OGC.3f1245cc30afd6f8fd17873938373c46?o=7&pid=1.7&rm=3&rurl=https%3a%2f%2fmedia4.giphy.com%2fmedia%2fcECggNNF5N8Lm%2f200.gif%3fcid%3d790b7611w363t4nblg4ivr607g7hpy119cnm6ubfjjo6nj4n%26rid%3d200.gif%26ct%3dg&ehk=C3QYJdxFjzGbsoPgsIt2oG1CGtEzy3Y3yXvfkHTM1RA%3d";
+  }
+
+  document.getElementById("resultado").innerHTML = `
+    <p>Promedio: ${promedio.toFixed(1)}</p>
+    <p>${mensaje}</p>
+    <img src="${imagen}" alt="resultado">
+  `;
+
+  document.getElementById("acciones").style.display = "block";
+}
+
+function reiniciar() {
+  document.getElementById("test").reset();
+  document.getElementById("resultado").innerHTML = "";
+  document.getElementById("acciones").style.display = "none";
+}
+
+function irOtraPagina() {
+  // 🔹 Cuando tengas tu enlace, lo ponemos aquí:
+  window.location.href = "https://www.ejemplo.com";
+}
+</script>
+
+</body>
+</html>
